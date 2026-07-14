@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Lango | حدد مستواك في الإنجليزي في 13 دقيقة</title>
+    <meta name="description" content="اختبر مستواك في اللغة الإنجليزية مجاناً مع Lango. 15 سؤال ذكي تحدد مستواك بدقة وتتوقع درجتك في الآيلتس، مع خطة تطوير مخصصة لك.">
+    <meta name="keywords" content="اختبار انجليزي, تحديد مستوى, آيلتس, ستيب, تعلم الانجليزية, Lango, اختبار لغة">
+    <meta name="author" content="Zevvo Team & Khaled Adel">
+    
+    <meta property="og:title" content="Lango | حدد مستواك في الإنجليزي في 13 دقيقة">
+    <meta property="og:description" content="اختبر مستواك مجاناً وبدون تعقيد، واعرف درجتك التقريبية في الآيلتس مع خطة تطوير مجانية.">
+    <meta property="og:type" content="website">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a', 
+                        accent: '#06b6d4', 
+                        accentHover: '#0891b2',
+                        lightBg: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* أنيميشن الظهور عند أول تحميل للصفحة */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* أنيميشن الظهور التدريجي مع النزول لتحت (السكرول) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body { overflow-x: hidden; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans">
+
+    <header class="container mx-auto px-6 py-12 md:py-20 flex flex-col-reverse md:flex-row items-center gap-12">
+        
+        <div class="flex-1 text-center md:text-right fade-in-up" style="animation-delay: 0.1s;">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-primary leading-tight mb-6">
+                ابدأ تعلم إنجليزي صح<br>
+                <span class="text-accent">في ١٣ دقيقة!</span>
+            </h1>
+            
+            <ul class="text-lg text-slate-600 mb-8 space-y-4">
+                <li class="flex items-center justify-center md:justify-start gap-3">
+                    <i class="fa-solid fa-heart text-accent text-xl"></i>
+                    <span>مجاني وبدون تسجيل إجباري أو أسئلة ملهاش لازمة</span>
+                </li>
+                <li class="flex items-center justify-center md:justify-start gap-3">
+                    <i class="fa-solid fa-bolt text-accent text-xl"></i>
+                    <span>١٥ سؤال ذكي ومتنوع يختبرك بشكل شامل</span>
+                </li>
+                <li class="flex items-center justify-center md:justify-start gap-3">
+                    <i class="fa-solid fa-bullseye text-accent text-xl"></i>
+                    <span>اعرف درجتك التقريبية في اختبار الآيلتس والستيب</span>
+                </li>
+            </ul>
+
+            <button onclick="startTest()" class="bg-accent hover:bg-accentHover text-white text-xl font-bold py-4 px-8 rounded-full shadow-lg shadow-cyan-500/30 transition-all transform hover:-translate-y-1 w-full md:w-auto">
+                حدد مستواك مع <span id="userCounter" class="font-black">1,077,000</span> شخص
+            </button>
+        </div>
+        
+        <div class="flex-1 flex justify-center fade-in-up" style="animation-delay: 0.3s;">
+            <div class="w-full max-w-md flex justify-center items-center">
+                <lottie-player src="/Animation/educacin.json" background="transparent" speed="1" loop autoplay class="w-full h-auto"></lottie-player>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-white py-20 border-t border-slate-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-primary mb-16 reveal">ليش تختبر عندنا؟</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="bg-slate-50 rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition-shadow reveal">
+                    <div class="w-20 h-20 mx-auto bg-cyan-100 text-accent rounded-full flex items-center justify-center text-3xl mb-6">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4">اختبار ذكي وقياسي</h3>
+                    <p class="text-slate-500 leading-relaxed">الأسئلة تتكيف مع مستواك وتزيد صعوبتها بناءً على إجاباتك، عشان كده ١٥ سؤال بس كافية لتحديد مستواك بدقة.</p>
+                </div>
+                
+                <div class="bg-slate-50 rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition-shadow reveal">
+                    <div class="w-20 h-20 mx-auto bg-cyan-100 text-accent rounded-full flex items-center justify-center text-3xl mb-6">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4">يختبر كل المهارات</h3>
+                    <p class="text-slate-500 leading-relaxed">شامل لقواعد الجرامر، الكلمات، وحتى الاستماع والقراءة، عشان النتيجة تكون انعكاس حقيقي لمستواك الفعلي.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition-shadow reveal">
+                    <div class="w-20 h-20 mx-auto bg-cyan-100 text-accent rounded-full flex items-center justify-center text-3xl mb-6">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-4">خطة مخصصة لك</h3>
+                    <p class="text-slate-500 leading-relaxed">بعد النتيجة، بنوفرلك مصادر مجانية ونصائح عملية مخصصة لمستواك عشان تعرف خطوتك الجاية بثقة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-lightBg">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-primary mb-16 reveal">كيف تبدأ رحلتك؟</h2>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 relative">
+                <div class="hidden md:block absolute top-1/2 right-20 left-20 h-1 bg-slate-200 -z-10 transform -translate-y-1/2"></div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center w-full md:w-1/3 relative z-10 border-b-4 border-accent reveal">
+                    <span class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold border-4 border-white">1</span>
+                    <h4 class="text-lg font-bold text-primary mt-6 mb-2">ابدأ التحدي</h4>
+                    <p class="text-sm text-slate-500">اضغط على زر الاختبار وابدأ فوراً بدون أي تعقيدات.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center w-full md:w-1/3 relative z-10 border-b-4 border-accent reveal">
+                    <span class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold border-4 border-white">2</span>
+                    <h4 class="text-lg font-bold text-primary mt-6 mb-2">أجب بتركيز</h4>
+                    <p class="text-sm text-slate-500">١٥ سؤال هتتغير بناءً على إجاباتك لقياس مستواك الحقيقي.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg text-center w-full md:w-1/3 relative z-10 border-b-4 border-accent reveal">
+                    <span class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold border-4 border-white">3</span>
+                    <h4 class="text-lg font-bold text-primary mt-6 mb-2">استلم نتيجتك</h4>
+                    <p class="text-sm text-slate-500">اعرف درجتك واستلم خطة التطوير والمصادر المجانية.</p>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center reveal">
+                <button onclick="startTest()" class="bg-primary hover:bg-slate-800 text-white text-lg font-bold py-3 px-10 rounded-full shadow-lg transition-transform transform hover:-translate-y-1">
+                    يلا نبدأ ... !
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-primary border-t border-white/10 py-10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col items-center gap-6">
+
+                <div class="flex items-center gap-4">
+                    <a href="mailto:zevvo.team@gmail.com" target="_blank" rel="noopener noreferrer"
+                       class="w-11 h-11 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300" title="راسلنا على الإيميل">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                    <a href="https://x.com/khaled_Lm19" target="_blank" rel="noopener noreferrer"
+                       class="w-11 h-11 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300" title="تابعنا على X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="https://t.me/Khaled_l10l" target="_blank" rel="noopener noreferrer"
+                       class="w-11 h-11 rounded-full border border-white/10 flex items-center justify-center text-slate-400 hover:bg-accent hover:text-white hover:border-accent transition-all duration-300" title="تواصل معنا عبر تليجرام">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+                </div>
+
+                <div class="w-24 h-px bg-white/10"></div>
+
+                <div class="text-sm text-center text-slate-500 leading-relaxed">
+                    <p>© 2026 <span class="font-semibold text-slate-400">Lango</span>. جميع الحقوق محفوظة.</p>
+                    <p class="mt-1">
+                        صُنع بكل حب ❤ بواسطة <a href="mailto:zevvo.team@gmail.com" class="text-slate-400 hover:text-white transition-colors duration-300">Zevvo Team</a> 
+                        <span class="mx-1 text-white/20">|</span> 
+                        تطوير <a href="mailto:dev.khaled.adel@gmail.com" class="text-slate-400 hover:text-white transition-colors duration-300">Khaled Adel</a>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // دالة بدء الاختبار والتحويل للصفحة القادمة
+        function startTest() {
+            window.location.href = "test.html";
+        }
+
+        // كود العداد التصاعدي لعدد المشتركين (بيشتغل أول ما تفتح الصفحة)
+        document.addEventListener("DOMContentLoaded", () => {
+            const counterElement = document.getElementById("userCounter");
+            let targetNumber = 1077517;
+            let currentNumber = 1077000; 
+
+            const updateCounter = () => {
+                const increment = Math.ceil((targetNumber - currentNumber) / 20); 
+                if (currentNumber < targetNumber) {
+                    currentNumber += increment;
+                    counterElement.innerText = currentNumber.toLocaleString('en-US');
+                    setTimeout(updateCounter, 40);
+                } else {
+                    counterElement.innerText = targetNumber.toLocaleString('en-US');
+                }
+            };
+            updateCounter();
+
+            // سكربت مراقبة العناصر للظهور أثناء السكرول (Intersection Observer)
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // تشغيل الأنيميشن مرة واحدة فقط
+                    }
+                });
+            }, { threshold: 0.15 }); // يبدأ الظهور أول ما يظهر 15% من العنصر بالشاشة
+
+            reveals.forEach(reveal => revealOnScroll.observe(reveal));
+        });
+    </script>
+</body>
+</html>

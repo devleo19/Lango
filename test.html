@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Lango | اختبار تحديد المستوى</title>
+    <meta name="robots" content="noindex, nofollow"> <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f3f4f6; }
+        .english-text { font-family: sans-serif; }
+        
+        /* تأثيرات اختيار الإجابة النشطة */
+        .option-label input:checked + div {
+            border-color: #0d9488;
+            background-color: #f0fdfa;
+        }
+        .option-label input:checked + div .radio-circle {
+            border-color: #0d9488;
+            background-color: #0d9488;
+            box-shadow: inset 0 0 0 3px white;
+        }
+        body { overflow-x: hidden; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-white py-3 shadow-sm text-center">
+        <div class="flex items-center justify-center gap-2 text-slate-400 text-sm tracking-wider uppercase font-bold">
+            <i class="fa-solid fa-graduation-cap text-teal-600"></i> Lango Placement Test
+        </div>
+    </header>
+
+    <div class="bg-white border-t border-b border-slate-200 py-3 px-6 flex items-center justify-between gap-4">
+        <div class="text-teal-600 font-bold flex items-center gap-2 min-w-[80px]">
+            <i class="fa-regular fa-clock"></i>
+            <span id="timer">13:00</span>
+        </div>
+        <div class="flex-1 max-w-3xl mx-auto w-full bg-slate-100 rounded-full h-3 relative overflow-hidden border border-slate-200">
+            <div id="progress-bar" class="bg-teal-500 h-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+    </div>
+
+    <main class="flex-1 container mx-auto px-4 py-8 max-w-5xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
+            
+            <div class="bg-white rounded-xl shadow-sm p-8 flex items-center justify-center order-2 md:order-1">
+                <h2 id="instruction-text" class="text-2xl font-bold text-slate-800 text-center leading-relaxed">
+                    اختار الكلمة او العبارة الي تكمل معنى الجملة.
+                </h2>
+            </div>
+
+            <div class="bg-teal-50/50 rounded-xl shadow-sm p-8 flex flex-col order-1 md:order-2" dir="ltr">
+                <p id="question-counter" class="text-slate-500 font-semibold mb-4 text-sm english-text uppercase tracking-wide">
+                    Question 1 of 15
+                </p>
+                
+                <h3 id="question-text" class="text-xl font-bold text-slate-800 mb-8 english-text">
+                    Loading question...
+                </h3>
+
+                <div id="options-container" class="space-y-3 flex-1">
+                    </div>
+
+                <div class="mt-8 pt-4 flex justify-end" dir="rtl">
+                    <button id="next-btn" onclick="nextQuestion()" disabled class="bg-slate-200 text-slate-400 font-bold py-3 px-10 rounded-full transition-colors cursor-not-allowed">
+                        التالي
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white py-3 border-t border-slate-200 text-center text-xs text-slate-400">
+        جميع الحقوق محفوظة لموقع Lango & Zevvo Team © 2026
+    </footer>
+
+    <script>
+        // بنك الـ 15 سؤال كامل مع توحيد الخيار الأخير لـ "الله اعلم 😁"
+        const questions = [
+            {
+                q: "Your blue _______ are dirty - put on your blue skirt.",
+                instruction: "اختار الكلمة او العبارة الي تكمل معنى الجملة.",
+                options: ["dress", "jeans", "shoes", "shirt", "الله اعلم 😁"],
+                correct: 1
+            },
+            {
+                q: "I _______ to the cinema yesterday with my friends.",
+                instruction: "اختر الزمن الصحيح للفعل.",
+                options: ["go", "went", "gone", "going", "الله اعلم 😁"],
+                correct: 1
+            },
+            {
+                q: "She is the _______ student in the entire class.",
+                instruction: "اختر صيغة التفضيل الصحيحة المقارنة.",
+                options: ["smart", "smarter", "smartest", "most smart", "الله اعلم 😁"],
+                correct: 2
+            },
+            {
+                q: "If it rains tomorrow, we _______ the football match.",
+                instruction: "اختار التكملة الصحيحة للحالة الشرطية (If).",
+                options: ["will cancel", "cancelled", "would cancel", "cancel", "الله اعلم 😁"],
+                correct: 0
+            },
+            {
+                q: "He doesn't like coffee, and _______ do I.",
+                instruction: "اختار العبارة الصحيحة للموافقة على النفي.",
+                options: ["so", "neither", "either", "too", "الله اعلم 😁"],
+                correct: 1
+            },
+            {
+                q: "The book _______ you gave me was very interesting.",
+                instruction: "اختار ضمير الوصل المناسب للجملة.",
+                options: ["who", "whose", "which", "where", "الله اعلم 😁"],
+                correct: 2
+            },
+            {
+                q: "By the time we arrived, the train _______ .",
+                instruction: "اختر الترتيب الصحيح للأحداث في الماضي.",
+                options: ["leaves", "has left", "had left", "was leaving", "الله اعلم 😁"],
+                correct: 2
+            },
+            {
+                q: "I look forward to _______ you at the conference.",
+                instruction: "اختار الشكل الصحيح للفعل بعد التعبير المعطى.",
+                options: ["see", "seen", "seeing", "saw", "الله اعلم 😁"],
+                correct: 2
+            },
+            {
+                q: "Could you please _______ me a favor and carry this bag?",
+                instruction: "اختار الفعل المتناسق (Collocation) مع الكلمة.",
+                options: ["make", "do", "give", "take", "الله اعلم 😁"],
+                correct: 1
+            },
+            {
+                q: "The company is famous for its _______ customer service.",
+                instruction: "اختار الصفة المناسبة لسياق الجملة.",
+                options: ["excellent", "badly", "excellence", "excel", "الله اعلم 😁"],
+                correct: 0
+            },
+            {
+                q: "You _______ smoke inside the hospital; it is strictly forbidden.",
+                instruction: "اختار فعل الإلزام أو المنع المناسب.",
+                options: ["don't have to", "mustnot", "shouldn't", "must", "الله اعلم 😁"],
+                correct: 1
+            },
+            {
+                q: "Although he was tired, _______ he finished his homework.",
+                instruction: "اختر أداة الربط أو التكملة الصحيحة.",
+                options: ["but", "so", "(لا نضع شيء)", "however", "الله اعلم 😁"],
+                correct: 2
+            },
+            {
+                q: "I would travel around the world if I _______ a millionaire.",
+                instruction: "اختر الفعل الصحيح للحالة الشرطية الثانية (التخيلية).",
+                options: ["am", "was", "were", "been", "الله اعلم 😁"],
+                correct: 2
+            },
+            {
+                q: "She has been studying English _______ five years.",
+                instruction: "اختار حرف الجر الصحيح للتعبير عن المدة الزمنية.",
+                options: ["since", "for", "ago", "before", "الله اعلم 😁"],
+                correct: 1
+            },
+            {
+                q: "The decision was postponed _______ to a lack of funding.",
+                instruction: "اختر أداة السبب المناسبة التي تأتي قبل الاسم.",
+                options: ["because", "due", "since", "as", "الله اعلم 😁"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        const questionText = document.getElementById('question-text');
+        const instructionText = document.getElementById('instruction-text');
+        const optionsContainer = document.getElementById('options-container');
+        const questionCounter = document.getElementById('question-counter');
+        const progressBar = document.getElementById('progress-bar');
+        const nextBtn = document.getElementById('next-btn');
+
+        // دالة بناء وعرض السؤال الحالي
+        function loadQuestion() {
+            const currentQ = questions[currentQuestionIndex];
+            
+            questionText.innerText = currentQ.q;
+            instructionText.innerText = currentQ.instruction;
+            questionCounter.innerText = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            optionsContainer.innerHTML = '';
+            selectedOption = null; 
+            disableNextButton();
+
+            currentQ.options.forEach((opt, index) => {
+                const isArabic = opt === "الله اعلم 😁"; 
+                
+                const optionHTML = `
+                    <div onclick="selectOption(this, ${index})" class="option-card flex items-center gap-4 p-4 bg-white border-2 border-slate-200 rounded-lg shadow-sm transition-all hover:shadow-md cursor-pointer">
+                        <div class="radio-circle w-5 h-5 rounded-full border-2 border-slate-300 transition-colors"></div>
+                        <span class="text-lg font-medium text-slate-700 ${isArabic ? 'font-sans ml-auto' : 'english-text'}">${opt}</span>
+                    </div>
+                `;
+                optionsContainer.insertAdjacentHTML('beforeend', optionHTML);
+            });
+        }
+
+        // دالة تلوين الإجابة المحددة وتفعيل زر التالي
+        function selectOption(element, index) {
+            selectedOption = index;
+            
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('border-teal-600', 'bg-teal-50/30');
+                card.classList.add('border-slate-200');
+                card.querySelector('.radio-circle').classList.remove('border-teal-600', 'bg-teal-600');
+                card.querySelector('.radio-circle').classList.add('border-slate-300');
+            });
+
+            element.classList.remove('border-slate-200');
+            element.classList.add('border-teal-600', 'bg-teal-50/30');
+            
+            const circle = element.querySelector('.radio-circle');
+            circle.classList.remove('border-slate-300');
+            circle.classList.add('border-teal-600', 'bg-teal-600');
+
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('bg-slate-200', 'text-slate-400', 'cursor-not-allowed');
+            nextBtn.classList.add('bg-teal-600', 'text-white', 'hover:bg-teal-700');
+        }
+
+        function disableNextButton() {
+            nextBtn.disabled = true;
+            nextBtn.classList.add('bg-slate-200', 'text-slate-400', 'cursor-not-allowed');
+            nextBtn.classList.remove('bg-teal-600', 'text-white', 'hover:bg-teal-700');
+        }
+
+        // دالة حساب السكور والانتقال للسؤال التالي
+        function nextQuestion() {
+            if (selectedOption === questions[currentQuestionIndex].correct) {
+                score++;
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                finishTest();
+            }
+        }
+
+        // دالة إنهاء الاختبار والتحويل لصفحة النتائج
+        function finishTest() {
+            window.location.href = `result.html?score=${score}`;
+        }
+
+        // عداد الوقت التنازلي الذكي (تم تعديله لـ 13 دقيقة بالتمام والكمال ⏱️)
+        let timeRemaining = 13 * 60; 
+        const timerDisplay = document.getElementById('timer');
+
+        const timerInterval = setInterval(() => {
+            if(timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                return;
+            }
+            
+            timeRemaining--;
+            let minutes = Math.floor(timeRemaining / 60);
+            let seconds = timeRemaining % 60;
+            
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            timerDisplay.innerText = `${minutes}:${seconds}`;
+            
+            if (timeRemaining === 0) {
+                clearInterval(timerInterval); 
+                const timeOutModal = document.getElementById('time-out-modal');
+                
+                timeOutModal.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    timeOutModal.classList.remove('opacity-0');
+                    timeOutModal.querySelector('.transform').classList.remove('scale-95');
+                    timeOutModal.querySelector('.transform').classList.add('scale-100');
+                }, 10);
+
+                setTimeout(() => {
+                    finishTest();
+                }, 2500); 
+            }
+        }, 1000);
+
+        // تشغيل الاختبار فور تحميل الصفحة
+        loadQuestion();
+    </script>
+    
+    <div id="time-out-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 opacity-0 transition-all duration-500 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-white/10 p-8 rounded-2xl max-w-md w-full mx-4 text-center transform scale-95 transition-all duration-500">
+            <div class="w-20 h-20 bg-amber-500/10 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                <i class="fa-regular fa-clock text-4xl animate-spin" style="animation-duration: 3s;"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">⏱️ انتهى الوقت المخصص!</h3>
+            <p class="text-slate-400 mb-6 text-sm leading-relaxed">لقد انتهى وقت الاختبار يا بطل، لا تقلق لقد قمنا بحفظ إجاباتك تلقائياً.</p>
+            <div class="flex items-center justify-center gap-3 bg-white/5 border border-white/5 py-3 px-4 rounded-xl max-w-[250px] mx-auto">
+                <svg class="animate-spin h-5 w-5 text-amber-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span class="text-sm text-slate-300 font-medium">جاري تحضير نتيجتك...</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
